@@ -8,72 +8,73 @@
 
 代码:
 
-           ` var drawGrid =function(context,stepX, stepY, lineWidth, color,scene){
-                //绘制坐标数字
-                function drawText(x,y,text,rotate){
-                    context.font="16px Arial";
-                    context.fillStyle=color
-                    context.textAlign="center";
-                    context.fillText(text,x,y);
-                }
-                context.save();
-
-                var scaleX = scene.scaleX;
-                var scaleY = scene.scaleY;
-                var translateX = scene.translateX;
-                var translateY = scene.translateY;
-                var sw = scene.stage.canvas.width,
-                    sh = scene.stage.canvas.height,
-                    d = sw / scaleX / 2,
-                    e = sh / scaleY / 2;
-                translateX=translateX + d - d * scaleX;//主要考虑缩放后位置的偏移
-                translateY=translateY + e - e * scaleY;
-
-                //Y轴绘制线条
-                for(var i = 0; i < stage.height; i += stepY){
-                    //绘制线
-                    context.beginPath();
-                    context.lineWidth = lineWidth;
-                    context.strokeStyle = color;
-                    context.setLineDash([2, 2]);
-                    context.moveTo(0, i+(translateY%stepY));
-                    context.lineTo(stage.width,i+(translateY%stepY));
-                    context.stroke();
-                    context.closePath();
-                    //绘制刻度
-                    context.beginPath();
-                    context.lineWidth = lineWidth+1;
-                    context.setLineDash([0, 0]);
-                    context.moveTo(0, i+(translateY%stepY));
-                    context.lineTo(10,i+(translateY%stepY));
-                    context.stroke();
-                    context.closePath();
-                    drawText(30,6+i+(translateY%stepY),Math.round(i-translateY+(translateY%stepY)));
-                }
-
-                //Y轴绘制线条
-                for(var i = 0; i < stage.width; i += stepX){
-                    context.beginPath();
-                    context.lineWidth = lineWidth;
-                    context.strokeStyle = color;
-                    context.setLineDash([2, 2]);
-                    context.moveTo(i+(translateX%stepX), 0);
-                    context.lineTo(i+(translateX%stepX), stage.height);
-                    context.stroke();
-                    context.closePath();
-
-                    context.beginPath();
-                    context.lineWidth = lineWidth+1;
-                    context.setLineDash([0, 0]);
-                    context.moveTo(i+(translateX%stepX), 0);
-                    context.lineTo(i+(translateX%stepX), 10);
-                    context.stroke();
-                    context.closePath();
-                    drawText(i+(translateX%stepX),30,Math.round(i-translateX+(translateX%stepX)));
-
-                }
-                context.restore();
+           ` var drawGrid = function(context,stepX, stepY, lineWidth, color,scene){
+            //绘制坐标数字
+            function drawText(x,y,text,rotate){
+                context.font="16px Arial";
+                context.fillStyle=color
+                context.textAlign="center";
+                context.fillText(text,x,y);
             }
+            context.save();
+
+            var scaleX = scene.scaleX;
+            var scaleY = scene.scaleY;
+			var stage = scene.stage;
+            var translateX = scene.translateX;
+            var translateY = scene.translateY;
+            var sw = stage.canvas.width,
+                sh = stage.canvas.height,
+                d = sw / scaleX / 2,
+                e = sh / scaleY / 2;
+            translateX=translateX + d - d * scaleX;//主要考虑缩放后位置的偏移
+            translateY=translateY + e - e * scaleY;
+			debugger
+            //Y轴绘制线条
+            for(var i = 0; i < stage.height; i += stepY){
+                //绘制线
+                context.beginPath();
+                context.lineWidth = lineWidth;
+                context.strokeStyle = color;
+                context.setLineDash([2, 2]);
+                context.moveTo(0, i+(translateY%stepY));
+                context.lineTo(stage.width,i+(translateY%stepY));
+                context.stroke();
+                context.closePath();
+                //绘制刻度
+                context.beginPath();
+                context.lineWidth = lineWidth+1;
+                context.setLineDash([0, 0]);
+                context.moveTo(0, i+(translateY%stepY));
+                context.lineTo(10,i+(translateY%stepY));
+                context.stroke();
+                context.closePath();
+                drawText(30,6+i+(translateY%stepY),Math.round(i-translateY+(translateY%stepY)));
+            }
+
+            //Y轴绘制线条
+            for(var i = 0; i < stage.width; i += stepX){
+                context.beginPath();
+                context.lineWidth = lineWidth;
+                context.strokeStyle = color;
+                context.setLineDash([2, 2]);
+                context.moveTo(i+(translateX%stepX), 0);
+                context.lineTo(i+(translateX%stepX), stage.height);
+                context.stroke();
+                context.closePath();
+
+                context.beginPath();
+                context.lineWidth = lineWidth+1;
+                context.setLineDash([0, 0]);
+                context.moveTo(i+(translateX%stepX), 0);
+                context.lineTo(i+(translateX%stepX), 10);
+                context.stroke();
+                context.closePath();
+                drawText(i+(translateX%stepX),30,Math.round(i-translateX+(translateX%stepX)));
+
+            }
+            context.restore();
+        }
             //绘制背景
             scene.paintBackgroud = function(g){
                 drawGrid(g,60, 60, 1, '#625840',this);
