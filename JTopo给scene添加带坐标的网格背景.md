@@ -76,7 +76,7 @@
             }
             //绘制背景
             scene.paintBackgroud = function(g){
-                drawGrid(g,60, 60, 1, '#625840',this.stage);
+                drawGrid(g,60, 60, 1, '#625840',this);
             }`
 
 还未完成的:
