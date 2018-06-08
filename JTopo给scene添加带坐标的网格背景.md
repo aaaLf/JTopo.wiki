@@ -29,7 +29,7 @@
                 e = sh / scaleY / 2;
             translateX=translateX + d - d * scaleX;//主要考虑缩放后位置的偏移
             translateY=translateY + e - e * scaleY;
-			debugger
+
             //Y轴绘制线条
             for(var i = 0; i < stage.height; i += stepY){
                 //绘制线
